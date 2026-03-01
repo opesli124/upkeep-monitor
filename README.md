@@ -36,10 +36,47 @@ Open [http://localhost:3000](http://localhost:3000) to view your dashboard.
 
 This project is configured for GitHub Pages deployment via GitHub Actions.
 
+#### Option 1: Automated (requires GitHub authentication)
+
 1. Fork this repository
 2. Go to Settings → Pages
 3. Set Source to "GitHub Actions"
 4. Push your first commit to trigger the workflow
+
+#### Option 2: Manual Deployment
+
+If you cannot authenticate automatically, follow these steps:
+
+```bash
+# 1. Create a new repository on GitHub (via web interface)
+#    - Name: upkeep-monitor
+#    - Public
+#    - No README
+
+# 2. Initialize git and add remote (replace YOUR_USERNAME)
+cd projects/upkeep-monitor
+git remote add origin https://github.com/YOUR_USERNAME/upkeep-monitor.git
+
+# 3. Push to GitHub
+git branch -M main
+git push -u origin main
+
+# 4. Configure GitHub Pages:
+#    - Go to https://github.com/YOUR_USERNAME/upkeep-monitor/settings/pages
+#    - Source: Deploy from a branch
+#    - Branch: gh-pages
+#    - Folder: / (root)
+
+# 5. Add GitHub Actions workflow:
+#    Create .github/workflows/deploy.yml with the content from below
+```
+
+Or use the GitHub CLI once authenticated:
+
+```bash
+gh auth login
+gh repo create upkeep-monitor --public --source=. --push
+```
 
 ## How It Works
 
