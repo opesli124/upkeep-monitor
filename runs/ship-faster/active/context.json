@@ -1,0 +1,14 @@
+{
+  "entry_type": "idea",
+  "repo_root": "projects/upkeep-monitor",
+  "scope": "full",
+  "artifact_store": "runs",
+  "platform": "web",
+  "need_database": false,
+  "need_billing": false,
+  "need_auth": false,
+  "need_deploy": true,
+  "need_seo": false,
+  "project_name": "Upkeep Monitor",
+  "description": "Simple URL monitoring service with email/Slack notifications"
+}
